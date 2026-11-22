@@ -1,20 +1,12 @@
-# FRC Scouting DB
+testing out postgres in python for my miniproject
+also trying to use docker so its reproducible  
 
-A simple scouting tool for FRC matches. It stores match data in a PostgreSQL database.
-
-## Setup
-
-```
-docker compose up -d              # starts a local Postgres server
+to start:
+docker compose up -d (start the server)
 pip install -r requirements.txt
 python scout.py
-```
 
-To use a different Postgres server, set the `DATABASE_URL` environment variable.
-
-## Features
-
-- Add a match (team, auto/teleop points, endgame, notes)
-- Show all matches
-- Look up one team's matches and totals
-- Rank teams by average points
+it's very simple in terms of features, you can
+- add a match (with basic stats for it)
+- view all matches
+- rank teams by points + view their stast
