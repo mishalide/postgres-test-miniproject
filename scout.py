@@ -26,15 +26,41 @@ conn.commit()
 TOTAL = """
     auto_pts + teleop_pts +
     CASE endgame WHEN 'climb' THEN 10 WHEN 'park' THEN 2 ELSE 0 END
-"""
+""" #i played SQL mystery couldn't figure it out and had claude write the SQL
 
 
 def add_match():
     event = input("Event: ")
-    match_num = int(input("Match #: "))
-    team = int(input("Team #: "))
-    auto_pts = int(input("Auto points: "))
-    teleop_pts = int(input("Teleop points: "))
+
+    while True:
+        team = input("Team #: ")
+        try:
+            team = int(team)
+            break
+        except ValueError:
+            print("bad team number try again")
+    while True:
+            match_num = input("Match #: ")
+            try:
+                match_num = int(match_num)
+                break
+            except ValueError:
+                print("bad match number try again")
+
+    while True:
+        auto_pts = input("Auto points: ")
+        try:
+            auto_pts = int(auto_pts)
+            break
+        except ValueError:
+            print("bad points # try again")
+    while True:
+        teleop_pts = input("Teleop points: ")
+        try:
+            teleop_pts = int(teleop_pts   )
+            break
+        except ValueError:
+            print("bad team number try again")
     endgame = input("Endgame (none/park/climb): ").lower()
     notes = input("Notes: ")
 
